@@ -41,7 +41,7 @@ export const getCommisionsPriceOptions = () => {
         },
         {
           size: { width: 50, height: 70 },
-          price: { es: 330000, en: 300 },
+          price: { es: 330000, en: 400 },
         },
       ],
     },
