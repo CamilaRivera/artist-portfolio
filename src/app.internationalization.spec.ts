@@ -15,9 +15,9 @@ describe('request language context', () => {
         }),
     );
     expect(await Promise.all(jobs)).toEqual([
-      { language: 'es', title: 'Sobre Mi' },
+      { language: 'es', title: 'Sobre mí' },
       { language: 'en', title: 'About me' },
-      { language: 'es', title: 'Sobre Mi' },
+      { language: 'es', title: 'Sobre mí' },
       { language: 'en', title: 'About me' },
     ]);
     expect(getLanguage()).toBe('es');

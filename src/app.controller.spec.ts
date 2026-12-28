@@ -6,15 +6,21 @@ import type { Response } from 'express';
 describe('AppController', () => {
   const controller = new AppController({} as AppService);
 
-  it('provides homepage metadata and portfolio images', () => {
+  it('shows six featured works at home and every portrait once in the gallery', () => {
     const page = controller.root();
     expect(page.headSlug.title).toBe('index.head.title');
     expect(page.heroImage.name).toBe('Bowie.jpg');
     expect(page.featuredImages).toHaveLength(6);
-    const gallery = [...page.featuredImages, ...page.moreImages];
-    expect(new Set(gallery.map((image) => image.name)).size).toBe(
-      imageFilenames.length,
+    const { images } = controller.gallery();
+    expect(images.slice(0, 6)).toEqual(page.featuredImages);
+    expect(images.map((image) => image.name).sort()).toEqual(
+      imageFilenames.map((image) => image.name).sort(),
     );
+    for (const language of ['es', 'en'] as const) {
+      expect(new Set(images.map((image) => image.alt[language])).size).toBe(
+        images.length,
+      );
+    }
     expect(controller.root().featuredImages).toEqual(page.featuredImages);
   });
 

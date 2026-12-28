@@ -3,8 +3,23 @@
     <p class="eyebrow">{{i18n 'home.pricingEyebrow'}}</p>
     <h1>{{i18n 'commissions.pageTitle'}}</h1>
     <p>{{i18n 'commissions.intro'}}</p>
-    <div class="currency-note">{{i18n 'commissions.currenciesInfo'}}</div>
+    <nav class="price-links" aria-label="{{i18n 'index.pricesLink'}}">
+      {{#each priceBoxes}}
+      <a href="#{{prefix}}">
+        <span>{{i18n 'commissions' prefix 'shortTitle'}} <span aria-hidden="true">↓</span></span>
+        <strong>{{i18n 'ui.from'}} {{sizes.[0].amount}}</strong>
+      </a>
+      {{/each}}
+    </nav>
   </header>
+  <aside class="order-terms" aria-label="{{i18n 'commissions.terms'}}">
+    <ul>
+      <li>{{i18n 'commissions.deposit'}}</li>
+      <li>{{i18n 'commissions.timing'}}</li>
+      <li>{{i18n 'commissions.delivery'}}</li>
+    </ul>
+    <a class="text-link" href="/faq">{{i18n 'commissions.terms'}} <span aria-hidden="true">↗</span></a>
+  </aside>
   <div class="commission-section-container">
     {{#each priceBoxes}}{{> commissionPriceSection lang=../lang}}{{/each}}
   </div>
@@ -20,7 +35,7 @@
       <h2>{{i18n 'commissions.customHeading'}}</h2>
       <p>{{i18n 'commissions.customDescription'}}</p>
     </div>
-    <a class="button" href="/contact"
+    <a class="button" href="/contact?option=custom"
       >{{i18n 'ui.getQuote'}} <span aria-hidden="true">↗</span></a
     >
   </section>

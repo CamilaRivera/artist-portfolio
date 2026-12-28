@@ -1,0 +1,18 @@
+<dialog class="artwork-dialog" aria-label="{{i18n 'gallery.enlargement'}}">
+  <div class="artwork-dialog__toolbar">
+    <button class="artwork-dialog__close" type="button" autofocus>
+      {{i18n 'close'}} <span aria-hidden="true">×</span>
+    </button>
+    <div class="artwork-dialog__controls" hidden>
+      <button type="button" data-previous aria-label="{{i18n 'gallery.previous'}}" aria-keyshortcuts="ArrowLeft">←</button>
+      <span class="artwork-dialog__position"></span>
+      <button type="button" data-next aria-label="{{i18n 'gallery.next'}}" aria-keyshortcuts="ArrowRight">→</button>
+    </div>
+  </div>
+  {{!-- Sources are assigned only when an artwork is opened. --}}
+  <picture>
+    <source type="image/webp" />
+    <img alt="" />
+  </picture>
+  <p class="artwork-dialog__caption" aria-live="polite" aria-atomic="true"></p>
+</dialog>

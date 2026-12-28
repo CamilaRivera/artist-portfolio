@@ -2,6 +2,8 @@ import {
   Body,
   Controller,
   Get,
+  NotFoundException,
+  Param,
   Post,
   Query,
   Render,
@@ -10,7 +12,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import { featuredDrawings, remainingDrawings } from './db.images';
+import { featuredDrawings, galleryDrawings } from './db.images';
 import { AppService } from './app.service';
 import { getCommisionsPriceOptions } from './utils/utils.commisions';
 import { ContactForm } from './types/ContactForm';
@@ -32,14 +34,43 @@ export class AppController {
     const headSlug = {
       title: 'index.head.title',
       description: 'index.head.description',
-      keywords: 'index.head.keywords',
     };
     return {
       headSlug,
       heroImage: featuredDrawings[0],
       featuredImages: featuredDrawings,
-      moreImages: remainingDrawings,
       priceBoxes: getCommisionsPriceOptions(),
+    };
+  }
+
+  @Get('/gallery')
+  @Render('gallery')
+  gallery() {
+    return {
+      headSlug: {
+        title: 'gallery.head.title',
+        description: 'gallery.head.description',
+      },
+      images: galleryDrawings,
+      isGallery: true,
+    };
+  }
+
+  @Get('/gallery/:slug')
+  @Render('portrait')
+  portrait(@Param('slug') slug: string) {
+    const artwork = featuredDrawings.find((image) => image.slug === slug);
+    if (!artwork) throw new NotFoundException();
+    return {
+      headSlug: {
+        title: `portraits.${slug}.title`,
+        description: `portraits.${slug}.story`,
+      },
+      artwork,
+      isGallery: true,
+      priceGroup: getCommisionsPriceOptions().find(
+        (group) => group.subjects === artwork.subjects,
+      ),
     };
   }
 
@@ -49,7 +80,6 @@ export class AppController {
     const headSlug = {
       title: 'about.head.title',
       description: 'about.head.description',
-      keywords: 'about.head.keywords',
     };
     return { headSlug, artwork: featuredDrawings[1] };
   }
@@ -60,7 +90,6 @@ export class AppController {
     const headSlug = {
       title: 'faq.head.title',
       description: 'faq.head.description',
-      keywords: 'faq.head.keywords',
     };
     return { headSlug };
   }
@@ -71,7 +100,6 @@ export class AppController {
     const headSlug = {
       title: 'commissions.head.title',
       description: 'commissions.head.description',
-      keywords: 'commissions.head.keywords',
     };
     const priceBoxes = getCommisionsPriceOptions();
     return { headSlug, priceBoxes };

@@ -1,4 +1,7 @@
-<main id="main-content" class="homepage">
+<main id="main-content" class="homepage" itemscope itemtype="https://schema.org/WebSite">
+  <meta itemprop="name" content="Flavia Canepa">
+  <link itemprop="url" href="{{lang.canonicalUrl}}">
+  <meta itemprop="inLanguage" content="{{lang.language}}">
   <section class="hero container" aria-labelledby="hero-title">
     <div class="hero__copy">
       <p class="eyebrow">
@@ -6,7 +9,7 @@
         'home.eyebrow'}}
       </p>
       <h1 id="hero-title">
-        {{i18n 'index.title'}}<span class="hero__handwritten"
+        {{i18n 'index.title'}} <span class="hero__handwritten"
           >{{i18n 'home.personal'}}</span
         >
       </h1>
@@ -57,21 +60,12 @@
       </div>
       <p>{{i18n 'gallery.description'}}</p>
     </div>
-    <div class="gallery-grid">
-      {{#each featuredImages}}{{> artwork image=this lang=../lang
-      role='gallery'}}{{/each}}
+    {{> galleryGrid images=featuredImages}}
+    <div class="gallery-more">
+      <a class="button button--secondary" href="/gallery">
+        {{i18n 'gallery.showAll'}} <span aria-hidden="true">→</span>
+      </a>
     </div>
-    <details class="gallery-more">
-      <summary>
-        <span class="gallery-more__closed">{{i18n 'gallery.showAll'}}</span
-        ><span class="gallery-more__open">{{i18n 'gallery.showLess'}}</span
-        ><span aria-hidden="true">+</span>
-      </summary>
-      <div class="gallery-grid">
-        {{#each moreImages}}{{> artwork image=this lang=../lang
-        role='gallery'}}{{/each}}
-      </div>
-    </details>
   </section>
   <section class="section section--tinted" aria-labelledby="price-title">
     <div class="container">
@@ -106,7 +100,7 @@
           <span class="price-preview__number" aria-hidden="true">✧</span>
           <h3>{{i18n 'home.customTitle'}}</h3>
           <p>{{i18n 'home.customDescription'}}</p>
-          <a href="/contact"
+          <a href="/contact?option=custom"
             >{{i18n 'ui.getQuote'}} <span aria-hidden="true">↗</span></a
           >
         </article>
@@ -151,3 +145,4 @@
   </section>
   {{> commissionCta}}
 </main>
+{{> artworkDialog}}

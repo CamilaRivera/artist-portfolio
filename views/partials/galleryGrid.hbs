@@ -1,0 +1,18 @@
+<div class="gallery-grid">
+  {{#each images}}
+  <figure class="gallery-piece">
+    {{#if @first}}
+      {{> artwork image=this lang=../lang role='gallery' eager=../isGallery priority=../firstPriority}}
+    {{else}}
+      {{> artwork image=this lang=../lang role='gallery'}}
+    {{/if}}
+    <figcaption>
+      {{#if path}}
+      <a href="{{path}}">{{i18n 'portraits' slug 'caption'}} <span aria-hidden="true">→</span></a>
+      {{else}}
+      {{lookup alt ../lang.language}}
+      {{/if}}
+    </figcaption>
+  </figure>
+  {{/each}}
+</div>

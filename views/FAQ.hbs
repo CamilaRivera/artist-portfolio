@@ -5,9 +5,11 @@
     <p>{{i18n 'faq.intro'}}</p>
   </header>
   <section class="faq-list" aria-label="{{i18n 'faq.title'}}">
-    {{> faqQuestionSection questionIndex='1'}} {{> faqQuestionSection
-    questionIndex='2'}} {{> faqQuestionSection questionIndex='3'}} {{>
-    faqQuestionSection questionIndex='4'}}
+    {{> faqQuestionSection questionIndex='1' id='payment' href='/commission-portrait' link='index.pricesLink'}}
+    {{> faqQuestionSection questionIndex='2' id='timing' href='/contact' link='faq.deadlineLink'}}
+    {{> faqQuestionSection questionIndex='3' id='photos' href='/contact' link='faq.photoLink'}}
+    {{> faqQuestionSection questionIndex='5' id='delivery' href='/contact' link='faq.shippingLink'}}
+    {{> faqQuestionSection questionIndex='4' id='ordering' href='/contact' link='contact.formLabel'}}
   </section>
   {{> commissionCta}}
 </main>

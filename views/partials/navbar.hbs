@@ -15,17 +15,18 @@
           <option value="dark">{{i18n 'ui.themeDark'}}</option>
         </select>
       </div>
-      <div class="language-switch" aria-label="{{i18n 'ui.language'}}">
-        <a href="{{lang.esUrl}}" lang="es" hreflang="es" {{#if (equals lang.language 'es')}}aria-current="true"{{/if}}>ES</a>
+      <div class="language-switch" role="group" aria-label="{{i18n 'ui.language'}}">
+        <a href="{{lang.esUrl}}{{#if selectedOption.id}}?option={{selectedOption.id}}{{/if}}" lang="es" hreflang="es" {{#if (equals lang.language 'es')}}aria-current="true"{{/if}}>ES</a>
         <span aria-hidden="true">/</span>
-        <a href="{{lang.enUrl}}" lang="en" hreflang="en" {{#if (equals lang.language 'en')}}aria-current="true"{{/if}}>EN</a>
+        <a href="{{lang.enUrl}}{{#if selectedOption.id}}?option={{selectedOption.id}}{{/if}}" lang="en" hreflang="en" {{#if (equals lang.language 'en')}}aria-current="true"{{/if}}>EN</a>
       </div>
-      <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="navigation-links" aria-label="{{i18n 'ui.menu'}}">
+      <button class="navbar__toggle" type="button" popovertarget="navigation-links" aria-controls="navigation-links" aria-label="{{i18n 'ui.menu'}}">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
-    <ul class="navbar__links" id="navigation-links">
+    <ul class="navbar__links" id="navigation-links" popover="auto">
       <li><a href="/" {{#if (equals queryPath '/')}}aria-current="page"{{/if}}>{{i18n 'navbar.home'}}</a></li>
+      <li><a href="/gallery" {{#if (equals queryPath '/gallery')}}aria-current="page"{{else if isGallery}}aria-current="location"{{/if}}>{{i18n 'navbar.gallery'}}</a></li>
       <li><a href="/commission-portrait" {{#if (equals queryPath '/commission-portrait')}}aria-current="page"{{/if}}>{{i18n 'navbar.commissions'}}</a></li>
       <li><a href="/about" {{#if (equals queryPath '/about')}}aria-current="page"{{/if}}>{{i18n 'navbar.aboutMe'}}</a></li>
       <li><a href="/faq" {{#if (equals queryPath '/faq')}}aria-current="page"{{/if}}>{{i18n 'navbar.faq'}}</a></li>

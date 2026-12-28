@@ -31,30 +31,45 @@ export const getContactFormContext = (
   const headSlug = {
     title: 'contact.head.title',
     description: 'contact.head.description',
-    keywords: 'contact.head.keywords',
   };
   const priceBoxes = getCommisionsPriceOptions();
-  const priceOptions = priceBoxes.flatMap((group) => group.sizes);
-  const chosen = priceOptions.find((item) => item.id === option);
   const help = translate('contactForm.inputs.helpOption');
+  const custom = translate('contactForm.inputs.otherOption');
+  const options = [
+    ...priceBoxes.flatMap((group) =>
+      group.sizes.map(({ id, label, shortLabel, amount }) => ({
+        id,
+        value: label,
+        label: shortLabel,
+        summary: `${translate('contact.price')} ${amount}`,
+      })),
+    ),
+    {
+      id: 'custom',
+      value: custom,
+      label: custom,
+      summary: translate('contact.customHint'),
+    },
+    { id: '', value: help, label: help, summary: '' },
+  ];
+  const chosen = options.find((item) => item.id === option);
   const data = submitted
     ? getContactFormData(submitted)
-    : { type: chosen?.label || help };
-  const options = [
-    ...priceOptions.map((item) => ({ value: item.label, label: item.label })),
-    {
-      value: translate('contactForm.inputs.otherOption'),
-      label: translate('contactForm.inputs.otherOption'),
-    },
-    { value: help, label: help },
-  ];
+    : { type: chosen?.value || help };
   // Preserve previously submitted descriptions, including existing form clients.
   if (data.type && !options.some((item) => item.value === data.type)) {
-    options.unshift({ value: data.type, label: data.type });
+    options.unshift({
+      id: '',
+      value: data.type,
+      label: data.type,
+      summary: '',
+    });
   }
+  // Only the public ID may be shared across domains, never submitted text.
+  const selectedOption = options.find((item) => item.value === data.type);
   return {
     headSlug,
-    priceBoxes,
+    selectedOption,
     data,
     options: options.map((item) => ({
       ...item,

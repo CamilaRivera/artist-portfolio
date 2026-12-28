@@ -1,4 +1,6 @@
 :root {
+  --header-height: 76px;
+  --action-space: calc(5rem + env(safe-area-inset-bottom));
   color-scheme: light dark;
   --bg: #f8f5ef;
   --surface: #fffdf9;
@@ -48,7 +50,13 @@
   box-sizing: border-box;
 }
 html {
-  scroll-padding-top: 6rem;
+  container: site / inline-size;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+@media (max-width: 767px) and (min-height: 401px) {
+  html:has(.has-mobile-actions) {
+    scroll-padding-bottom: var(--action-space);
+  }
 }
 body {
   margin: 0;
@@ -107,10 +115,7 @@ h1,
 h2,
 h3 {
   overflow-wrap: break-word;
-}
-h1,
-h2,
-h3 {
+  text-wrap: balance;
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 400;
   line-height: 1.15;
@@ -215,7 +220,7 @@ p {
   font-weight: 500;
 }
 .site-header {
-  position: sticky;
+  position: relative;
   top: 0;
   z-index: 30;
   background: var(--bg);
@@ -226,7 +231,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
+  min-height: var(--header-height);
   flex-wrap: wrap;
   gap: 0.6rem;
 }
@@ -262,8 +267,12 @@ p {
   gap: 0.35rem;
 }
 .theme-control {
-  display: none;
+  display: flex;
+  visibility: hidden;
   position: relative;
+  // Keep the native select's longest option inside its icon in WebKit.
+  overflow: hidden;
+  width: 44px;
   flex: 0 0 44px;
   height: 48px;
   align-items: center;
@@ -272,7 +281,7 @@ p {
   color: var(--accent);
 }
 .js .theme-control {
-  display: flex;
+  visibility: visible;
 }
 .theme-control:hover {
   background: var(--tint);
@@ -315,13 +324,12 @@ p {
   display: none;
   background: none;
   border: none;
+  padding: 0;
+  flex-shrink: 0;
   width: 48px;
   height: 48px;
   align-items: center;
   justify-content: center;
-}
-.js .navbar__toggle {
-  display: inline-flex;
 }
 .navbar__links {
   display: flex;
@@ -330,6 +338,7 @@ p {
   margin: 0;
   padding: 0.5rem 0 1rem;
   width: 100%;
+  color: var(--ink);
 }
 .navbar__links a {
   display: flex;
@@ -344,20 +353,33 @@ p {
 .navbar__links a[aria-current],
 .navbar__links a:hover {
   color: var(--ink);
+  text-decoration: underline;
 }
-.js .navbar__links {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: -1.25rem;
-  width: calc(100% + 2.5rem);
-  padding: 0.7rem 1.25rem;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  box-shadow: var(--shadow);
-}
-.js .navbar--open .navbar__links {
-  display: flex;
+// Older browsers keep the full, non-sticky link list in the document flow.
+@supports selector(:popover-open) {
+  .site-header {
+    position: sticky;
+  }
+  .navbar__toggle {
+    display: inline-flex;
+  }
+  .navbar__links {
+    display: none;
+  }
+  .navbar__links:popover-open {
+    display: flex;
+    position: fixed;
+    inset: var(--header-height) 0 auto;
+    height: auto;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.7rem 1.25rem;
+    background: var(--surface);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
 }
 .hero {
   padding-block: 1.5rem 0;
@@ -486,20 +508,31 @@ p {
   border: 1px solid var(--line);
   background: var(--surface);
 }
+.gallery-piece {
+  min-width: 0;
+}
+.gallery-piece figcaption,
+.portrait-art figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.gallery-piece figcaption a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 44px;
+  font-weight: 500;
+}
+.gallery-piece figcaption a span {
+  font-size: 1.1rem;
+}
 .gallery-more {
   margin-top: 1.75rem;
-}
-.gallery-more summary {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  min-height: 48px;
-  width: fit-content;
-  margin-inline: auto;
-  font-size: 0.85rem;
-  color: var(--accent);
-  border-bottom: 1px solid var(--accent);
+  text-align: center;
 }
 summary {
   list-style: none;
@@ -507,18 +540,62 @@ summary {
 summary::-webkit-details-marker {
   display: none;
 }
-.gallery-more__open,
-.gallery-more[open] .gallery-more__closed {
-  display: none;
+.breadcrumbs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
-.gallery-more[open] .gallery-more__open {
-  display: inline;
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
-.gallery-more[open] summary > span:last-child {
-  transform: rotate(45deg);
+.breadcrumbs li + li::before {
+  content: '/';
+  margin-right: 0.75rem;
 }
-.gallery-more .gallery-grid {
+.portrait-layout {
+  display: grid;
+  gap: 2rem;
+}
+.portrait-art {
+  width: min(100%, 25rem);
+  justify-self: center;
+}
+.portrait-art .artwork-link {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.portrait-art img {
+  height: auto;
+}
+.portrait-copy h1,
+.portrait-copy h2 {
+  margin-bottom: 1rem;
+}
+.portrait-copy h2 {
+  font-size: 1.65rem;
   margin-top: 1.5rem;
+}
+.portrait-order {
+  margin-top: 1.25rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.portrait-order p {
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+.not-found {
+  min-height: 60vh;
 }
 .price-overview {
   display: grid;
@@ -629,19 +706,58 @@ summary::-webkit-details-marker {
 .page-heading > p:not(.eyebrow) {
   max-width: 36rem;
 }
-.currency-note {
-  margin-top: 1rem;
+.price-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+.price-links a {
+  display: grid;
+  flex: 1 1 8rem;
+  max-width: 15rem;
+  gap: 0.25rem;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 3px;
   color: var(--accent);
-  font-size: 0.8rem;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.price-links a:hover {
+  border-color: var(--accent);
+}
+.price-links a > span {
+  display: flex;
+  justify-content: space-between;
+}
+.price-links strong {
+  font-size: 0.78rem;
+  text-wrap: balance;
+}
+.order-terms {
+  margin-block: -0.75rem 1.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.order-terms ul {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.2rem;
+  margin: 0;
+}
+.order-terms li::marker {
+  color: var(--accent);
 }
 .commission-section-container {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 .commission-section {
   background: var(--surface);
   border: 1px solid var(--line);
-  scroll-margin-top: 6rem;
 }
 .commission-section__intro {
   display: flex;
@@ -673,6 +789,7 @@ summary::-webkit-details-marker {
 .commission-section__prices {
   padding: 0.4rem 1rem;
   min-width: 0;
+  overflow-x: auto;
 }
 .price-table {
   width: 100%;
@@ -773,13 +890,21 @@ summary::-webkit-details-marker {
   padding: 0.75rem;
   background: var(--bg);
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted);
   border-radius: 3px;
   font-size: 1rem;
 }
 .form-row select {
-  text-overflow: ellipsis;
-  padding-right: 1.8rem;
+  padding-inline: 0.6rem;
+}
+#type-summary:not(:empty) {
+  display: block;
+  margin-top: 0.65rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .form-row textarea {
   resize: vertical;
@@ -884,8 +1009,7 @@ summary::-webkit-details-marker {
   justify-content: space-between;
   gap: 1rem;
   padding-block: 1.5rem;
-}
-.faq-item h2 {
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 1.2rem;
   line-height: 1.4;
 }
@@ -898,9 +1022,11 @@ summary::-webkit-details-marker {
   transform: rotate(45deg);
 }
 .faq-item > p {
-  padding-bottom: 1.5rem;
   max-width: 43rem;
   font-size: 0.95rem;
+}
+.faq-item .text-link {
+  margin-bottom: 1rem;
 }
 .footer {
   border-top: 1px solid var(--line);
@@ -948,19 +1074,22 @@ summary::-webkit-details-marker {
   border-top: 1px solid var(--line);
   padding: 0.65rem 1.25rem calc(0.65rem + env(safe-area-inset-bottom));
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  grid-template-columns: 1fr 1fr;
   gap: 0.7rem;
 }
+.mobile-actions .button {
+  padding-inline: 0.5rem;
+}
 .has-mobile-actions {
-  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  padding-bottom: var(--action-space);
 }
 .artwork-dialog {
-  padding: 3.5rem 1rem 1rem;
+  padding: 0 1rem 1rem;
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink);
-  width: fit-content;
-  max-width: calc(100vw - 1.5rem);
+  width: min(100vw - 1.5rem, 68rem);
+  max-width: none;
   max-height: calc(100vh - 2rem);
   max-height: calc(100dvh - 2rem);
 }
@@ -968,38 +1097,58 @@ summary::-webkit-details-marker {
   background: #000000bb;
 }
 .artwork-dialog img {
-  max-height: calc(100vh - 9rem);
-  max-height: calc(100dvh - 9rem);
-  width: auto;
+  height: min(135vw, max(10rem, 100vh - 11rem));
+  height: min(135vw, max(10rem, 100dvh - 11rem));
+  width: 100%;
   object-fit: contain;
 }
-.artwork-dialog__close {
-  position: absolute;
-  top: 0.3rem;
-  right: 0.7rem;
+.artwork-dialog__toolbar,
+.artwork-dialog__controls {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.artwork-dialog__toolbar {
+  position: sticky;
+  top: 0;
+  min-height: 4rem;
+  background: var(--bg);
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.artwork-dialog button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.7rem;
+  gap: 0.35rem;
+  min-width: 48px;
   min-height: 48px;
-  padding: 0.3rem 0.6rem;
+  padding: 0 0.25rem;
   background: none;
   border: 0;
-  font-size: 0.85rem;
+  border-radius: 3px;
+  color: var(--accent);
 }
-.artwork-dialog__close span {
-  font-size: 1.7rem;
+.artwork-dialog button:hover {
+  background: var(--tint);
+}
+.artwork-dialog__close span,
+.artwork-dialog__controls button {
+  font-size: 1.5rem;
 }
 .artwork-dialog__caption {
   text-align: center;
-  font-size: 0.75rem;
-  padding-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  padding-top: 0.8rem;
+  min-height: 4.5rem;
 }
 html.artwork-open {
   overflow: hidden;
 }
 
-@media (min-width: 768px) {
+@container site (min-width: 48rem) {
   .container {
     width: min(100% - 4rem, 70rem);
   }
@@ -1009,6 +1158,21 @@ html.artwork-open {
   }
   .gallery-grid .artwork-link {
     padding: 1rem;
+  }
+  .gallery-piece figcaption {
+    font-size: 0.9rem;
+  }
+  .portrait-layout {
+    grid-template-columns: 0.9fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .portrait-art {
+    width: min(100%, 29rem);
+  }
+  .order-terms ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
   }
   .section {
     padding-block: 5rem;
@@ -1105,6 +1269,9 @@ html.artwork-open {
   .about-copy {
     padding-top: 1rem;
   }
+}
+
+@media (min-width: 768px), (max-height: 400px) {
   .mobile-actions {
     display: none;
   }
@@ -1114,8 +1281,17 @@ html.artwork-open {
 }
 
 @media (min-width: 960px) {
+  :root {
+    --header-height: 88px;
+  }
+}
+
+// Let larger text switch to the compact menu before the links stop fitting.
+@container site (min-width: 60rem) {
+  .site-header {
+    position: sticky;
+  }
   .navbar {
-    min-height: 88px;
     gap: 1.5rem;
     flex-wrap: nowrap;
   }
@@ -1128,12 +1304,10 @@ html.artwork-open {
   .navbar__controls {
     order: 2;
   }
-  .navbar__toggle,
-  .js .navbar__toggle {
+  .navbar__toggle {
     display: none;
   }
-  .navbar__links,
-  .js .navbar__links {
+  .navbar__links {
     display: flex;
     position: static;
     flex-direction: row;
@@ -1191,17 +1365,14 @@ html.artwork-open {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .button,
-  .artwork-link__expand {
-    transition:
-      filter 150ms ease,
-      background-color 150ms ease;
+  .button {
+    transition: filter 150ms ease;
   }
 }
 
 @media (max-width: 767px) and (max-height: 740px) {
-  .navbar {
-    min-height: 68px;
+  :root {
+    --header-height: 68px;
   }
   .hero {
     padding-top: 1.25rem;
@@ -1228,25 +1399,32 @@ html.artwork-open {
   }
 }
 
-@media (max-width: 339px) {
-  .navbar__monogram {
-    display: none;
-  }
-}
-
-@media (max-width: 359px) {
-  .navbar__tagline {
-    display: none;
-  }
+@media (max-width: 389px) {
   .navbar__home {
     gap: 0.45rem;
     font-size: 0.63rem;
+  }
+  .navbar__tagline {
+    font-size: 0.58rem;
   }
   .navbar__monogram {
     font-size: 1.7rem;
   }
   .navbar__controls {
     gap: 0.2rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .navbar__monogram,
+  .navbar__tagline {
+    display: none;
+  }
+  .contact-card {
+    padding: 0.8rem;
+  }
+  .form-row select {
+    padding-inline: 0.35rem;
   }
   .hero .button-row {
     gap: 0.5rem;
@@ -1273,5 +1451,76 @@ html.artwork-open {
   }
   .price-select {
     font-size: 0.7rem;
+  }
+}
+
+// At large text sizes, keep each price and its action in the same reading order.
+@container site (width < 19.5rem) {
+  .mobile-actions,
+  .navbar__monogram,
+  .navbar__tagline {
+    display: none;
+  }
+  .has-mobile-actions {
+    padding-bottom: 0;
+  }
+  .navbar {
+    justify-content: center;
+    gap: 0;
+  }
+  .navbar__home {
+    font-size: 0.63rem;
+  }
+  .hero .button-row,
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .price-preview {
+    padding: 0.8rem;
+  }
+  .price-preview p strong {
+    white-space: normal;
+  }
+  .commission-section__intro {
+    flex-wrap: wrap;
+    padding: 0.75rem;
+  }
+  .commission-section__intro > div {
+    min-width: 0;
+  }
+  .commission-section__prices {
+    padding: 0 0.75rem;
+  }
+  .price-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .price-table,
+  .price-table tbody {
+    display: block;
+  }
+  .price-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    padding-block: 0.75rem;
+  }
+  .price-table tbody tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .price-table tbody th,
+  .price-table tbody td {
+    padding: 0;
+    border: 0;
+  }
+  .price-table tbody td:last-child {
+    width: 100%;
+    text-align: left;
   }
 }

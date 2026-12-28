@@ -14,9 +14,12 @@
   </div>
   <div class="form-row">
     <label for="type">{{i18n 'contactForm.inputs.type'}}</label>
-    <select id="type" name="type" {{#if errors.type}}aria-invalid="true" aria-describedby="type-error"{{/if}}>
-      {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    <select id="type" name="type" aria-describedby="type-summary{{#if errors.type}} type-error{{/if}}" {{#if errors.type}}aria-invalid="true"{{/if}}>
+      {{#each options}}
+      <option value="{{value}}" {{#if selected}}selected{{/if}} data-option-id="{{id}}" data-summary="{{summary}}">{{label}}</option>
+      {{/each}}
     </select>
+    <output id="type-summary" for="type" aria-live="polite">{{selectedOption.summary}}</output>
     {{#if errors.type}}<p class="error-message" id="type-error">{{i18n errors.type}}</p>{{/if}}
   </div>
   <div class="form-row">

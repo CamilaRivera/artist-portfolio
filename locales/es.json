@@ -1,83 +1,83 @@
 {
-	"Hello world": "Hello world spanish",
 	"commissions": {
-		"orderYourPortrait": "Ordena tu retrato",
-		"text": "",
-		"currenciesInfo": "El precio esta en pesos chilenos (CLP)",
-		"sizesInfo": "Tamaños y Precios",
-		"footnote": "El precio incluye un fondo de gradiente de color a su elección. Los sujetos pueden ser cualquiera a su elección, perro, gato, mascota, caballo, etc.",
-		"backToPriceList": "< Ir a lista de precios",
-		"bookYourPortraitTitle": "commissions.bookYourPortraitTitle",
-		"bookYourPortraitDetails": "commissions.bookYourPortraitDetails",
+		"currenciesInfo": "Los precios están en pesos chilenos (CLP).",
+		"footnote": "El precio incluye un fondo liso o degradado del color que elijas. También puedes consultarme por otros animales o un retrato especial.",
 		"singleSubjectBox": {
-			"title": "Retratos y Comisiones 1 sujeto",
-			"shortTitle": "Un compañero",
-			"description": "Un pequeño homenaje a un gran amigo."
+			"title": "Precios para el retrato de una mascota",
+			"shortTitle": "Una mascota",
+			"description": "Un primer plano de esa carita que conoces tan bien."
 		},
 		"doubleSubjectBox": {
-			"title": "Retrato o Comisión doble (2 sujetos)",
-			"shortTitle": "Dos compañeros",
-			"description": "Ese vínculo especial, juntos en un retrato."
+			"title": "Precios para el retrato de dos mascotas",
+			"shortTitle": "Dos mascotas",
+			"description": "Dos compañeros en un mismo dibujo, aunque nunca se queden quietos juntos."
 		},
-		"aboutMyArtTitle": "Sobre mi Arte",
-		"aboutMyArtContent": "Hago todos mis retratos con materiales profesionales que aseguran su durabilidad en el tiempo, ya sea con lapices de colores o con pasteles, sobre papel acuarela o pastelmat, eso se puede elegir al momento de solicitar un retrato, al igual que el fondo, con colores o ausente",
+		"aboutMyArtTitle": "Técnicas y materiales",
 		"head": {
 			"title": "Retratos de mascotas: tamaños y precios | Flavia Canepa",
-			"description": "Conoce tamaños, precios y opciones de enmarcado para tu retrato de mascota con Flavia Canepa. Elige un retrato personalizado de uno o más animales.",
-			"keywords": "commissions.head.keywords"
+			"description": "Conoce tamaños, precios y opciones de enmarcado para tu retrato de mascota con Flavia Canepa. Elige un retrato personalizado de uno o más animales."
 		},
-		"footnote2": "18x24 y 20x34 pueden ser enmarcados de manera sencilla por $10.000 adicional, recomiendo siempre utilizar enmarcadores profesionales que harán que el retrato quede protegido",
-		"threeOrMore": "3 o más escribir en contacto",
-		"pageTitle": "Tamaños, precios y posibilidades.",
-		"intro": "Elige un retrato para uno o dos compañeros, o consulta por una obra especial. Todo comienza con tus fotografías.",
+		"footnote2": "Para retratos de 18 × 24 cm y 20 × 34 cm, puedes agregar un marco sencillo por $10.000 CLP. Recomiendo un enmarcado profesional para proteger el dibujo.",
+		"pageTitle": "Tamaños y precios de los retratos",
+		"intro": "Elige un tamaño para una o dos mascotas. Si tienes en mente un grupo más grande u otra idea, pídeme una cotización.",
 		"sizeLabel": "Tamaño",
 		"priceLabel": "Precio",
-		"included": "Los detalles que importan",
+		"included": "Fondo y enmarcado",
 		"customHeading": "¿Más caritas o una idea diferente?",
-		"customDescription": "Para tres o más sujetos o un encargo especial, cuéntame un poco sobre lo que tienes en mente."
+		"customDescription": "Si quieres retratar a tres o más mascotas, necesitas otro tamaño o tienes una idea especial, cuéntame qué imaginas.",
+		"deposit": "Reserva con el 50% y paga el saldo al enviar o entregar el retrato.",
+		"timing": "El dibujo toma de 10 días a 3 semanas desde que empiezo a trabajar en él.",
+		"delivery": "Hago envíos desde Chile. Consulta el costo de envío a tu destino.",
+		"terms": "Preguntas sobre pagos, plazos y envíos"
 	},
 	"navbar": {
-		"home": "Home",
-		"commissions": "Pedidos",
-		"aboutMe": "Sobre Mi",
-		"faq": "FAQ",
+		"home": "Inicio",
+		"gallery": "Galería",
+		"commissions": "Precios",
+		"aboutMe": "Sobre mí",
+		"faq": "Preguntas frecuentes",
 		"contact": "Contacto"
 	},
 	"faq": {
-		"title": "Preguntas Frecuentes",
+		"title": "Preguntas frecuentes",
 		"questions": {
 			"1": {
-				"question": "¿Debo pagar la comisión completa al hacer el encargo?",
-				"answer": "No, actualmente trabajo con el 50% al momento de la reserva o agendamiento y el 50% restante en la entrega."
+				"question": "¿Tengo que pagar todo al reservar?",
+				"answer": "Para reservar pagas el 50% del valor del retrato. El 50% restante lo pagas cuando te lo envío o te lo entrego."
 			},
 			"2": {
-				"question": "¿Cuánto puede demorar mi retrato?",
-				"answer": "Es variable entre 10 días a 3 semanas dependiendo del tamaño, desde la fecha del inicio del retrato."
+				"question": "¿Cuánto demora el retrato?",
+				"answer": "Según el tamaño, el dibujo toma de 10 días a 3 semanas desde la fecha de inicio acordada. Considera también la espera antes de que empiece y el tiempo de envío. Si es un regalo, cuéntame para cuándo lo necesitas."
 			},
 			"3": {
-				"question": "¿No tengo buenas fotos, puedo encargar un retrato?",
-				"answer": "Muchas veces no tenemos fotos de buena calidad sobre todo si son antiguas, siempre puedes consultar a mi correo, a veces con varias fotos puedo trabajar en un retrato, normalmente pido las que más le gusten al dueño y otra donde se puedan ver detalles de la cara del sujeto."
+				"question": "¿Puedo encargar un retrato si mis fotos son antiguas o borrosas?",
+				"answer": "Sí. Elige una foto que muestre la expresión que más te gusta. Otra foto puede ayudarme a distinguir el color de los ojos, el pelo o las manchas. Cuando me escribas, podremos revisar las fotos por correo."
 			},
 			"4": {
-				"question": "¿Cómo hago un retrato a pedido?",
-				"answer": "Puedes enviarme un correo utilizando el formulario de contacto, para comenzar, hablar de tamaños, fotos, etc."
+				"question": "¿Cómo encargo un retrato?",
+				"answer": "Cuéntame en el formulario de contacto a quién quieres retratar. Puedes elegir un tamaño o pedirme ayuda. Antes de la reserva acordaremos por correo las fotos, los colores, el plazo y la entrega."
+			},
+			"5": {
+				"question": "¿Haces envíos fuera de Chile?",
+				"answer": "Sí. Trabajo en Chile y recibo encargos de otros países. Cuéntame en qué ciudad y país quieres recibir el retrato para revisar las opciones, los costos y los plazos de envío antes de reservar."
 			}
 		},
 		"head": {
 			"title": "Retratos de mascotas: preguntas frecuentes | Flavia Canepa",
-			"description": "Resuelve tus dudas sobre retratos de mascotas a pedido con Flavia Canepa: pagos, plazos, fotos de referencia y cómo comenzar tu encargo.",
-			"keywords": "faq.head.keywords"
+			"description": "Resuelve tus dudas sobre retratos de mascotas a pedido con Flavia Canepa: pagos, plazos, fotos de referencia y cómo comenzar tu encargo."
 		},
 		"eyebrow": "Antes de empezar",
-		"intro": "Algunas respuestas sobre fotografías, pagos y los tiempos para crear tu retrato."
+		"intro": "Cómo elegir las fotos, reservar un retrato y coordinar la entrega.",
+		"deadlineLink": "Consultar por una fecha",
+		"photoLink": "Consultar por mis fotos",
+		"shippingLink": "Cotizar el envío"
 	},
 	"index": {
 		"title": "Retratos de mascotas",
-		"subtitle": "Retratos personalizados de perros, gatos y caballos, dibujados a mano con lápices de colores o pasteles.",
 		"introduction": "Soy Flavia Canepa y creo retratos de tu mascota a partir de fotografías, con materiales profesionales sobre papel acuarela o Pastelmat. Elige el tamaño, la técnica y el fondo para crear un recuerdo de tu compañero.",
 		"delivery": "Trabajo desde Chile y recibo encargos de clientes en Chile y otros países. Consulta las opciones y los costos de envío a tu destino antes de confirmar tu pedido.",
 		"pricesLink": "Ver tamaños y precios",
-		"contactLink": "Encargar mi retrato",
+		"contactLink": "Encargar un retrato",
 		"ordering": {
 			"title": "Cómo encargar tu retrato de mascota",
 			"choose": "Revisa los tamaños y precios para uno o más animales y elige la opción que prefieras.",
@@ -85,34 +85,22 @@
 			"confirm": "Acordamos el tamaño, la técnica, el fondo, el plazo y la entrega antes de comenzar tu retrato.",
 			"faqLink": "Preguntas frecuentes sobre fotos, pagos y plazos"
 		},
-		"portrait": {
-			"link": "index.portrait.link",
-			"text": "index.portrait.text"
-		},
-		"faq": {
-			"link": "index.faq.link",
-			"text": "index.faq.text"
-		},
 		"head": {
 			"title": "Retratos de mascotas a pedido | Flavia Canepa",
-			"description": "Retratos personalizados de perros, gatos y caballos en lápices de colores o pastel. Flavia Canepa recibe encargos desde Chile y otros países.",
-			"keywords": "index.head.keywords"
+			"description": "Retratos personalizados de perros, gatos y caballos en lápices de colores o pastel. Flavia Canepa recibe encargos desde Chile y otros países."
 		}
 	},
 	"about": {
-		"title": "Sobre Mi",
-		"section1": "Dibujante autodidacta, Médico Veterinario, comencé a dibujar desde temprana edad, pero siempre como un pasatiempo, casi siempre animales de todo tipo, hace unos años comencé nuevamente a dibujar mascotas de amigos, lo cual hizo que trabajara en mejorar mis habilidades e invertir en materiales de excelente calidad.",
-		"section2": "",
+		"title": "Sobre mí",
 		"head": {
 			"title": "Sobre la artista de retratos de mascotas | Flavia Canepa",
-			"description": "Conoce a Flavia Canepa, artista autodidacta y médica veterinaria que dibuja retratos de mascotas con lápices de colores o pasteles y materiales profesionales.",
-			"keywords": "about.head.keywords"
+			"description": "Conoce a Flavia Canepa, artista autodidacta y médica veterinaria que dibuja retratos de mascotas con lápices de colores o pasteles y materiales profesionales."
 		},
 		"intro": "Artista, médica veterinaria y una vida compartida con animales.",
 		"caption": "Briso · Retrato de gato a pedido",
 		"storyTitle": "Un amor por los animales, en papel.",
-		"story": "Soy dibujante autodidacta y médica veterinaria. Dibujo animales desde pequeña; retratar las mascotas de mis amigos me animó a seguir mejorando mi técnica e invertir en materiales profesionales.",
-		"materials": "Trabajo con lápices de colores o pasteles sobre papel acuarela o Pastelmat. Puedes elegir la técnica y un fondo plano o con gradiente de color. Uso materiales profesionales seleccionados por su calidad y durabilidad."
+		"story": "Soy dibujante autodidacta y médica veterinaria. Dibujo animales desde pequeña. Cuando empecé a retratar a las mascotas de mis amigos, quise perfeccionar mi técnica e invertir en materiales profesionales.",
+		"materials": "Trabajo con lápices de colores o pasteles sobre papel de acuarela o Pastelmat. Puedes elegir la técnica y un fondo liso o degradado. Uso materiales profesionales seleccionados por su calidad y durabilidad."
 	},
 	"close": "Cerrar",
 	"contact": {
@@ -120,8 +108,7 @@
 			"title": "Contacto: encarga tu retrato de mascota | Flavia Canepa",
 			"description": "Contacta a Flavia Canepa para encargar tu retrato de mascota. Cuéntame sobre tus fotos, el tamaño y los animales que quieres retratar y solicita una cotización."
 		},
-		"header": "Contacto - Ordenar retrato",
-		"successMessage": "Mensaje de contacto enviado!",
+		"successMessage": "¡Recibí tu consulta!",
 		"title": "Creemos algo personal.",
 		"intro": "Cuéntame sobre tu compañero y el retrato que imaginas. ¿Dudas sobre el tamaño o las fotos? Lo vemos juntos.",
 		"formLabel": "Consulta por un retrato",
@@ -137,24 +124,26 @@
 		"javascriptRequired": "Este formulario necesita JavaScript para la protección contra spam. También puedes escribirme por",
 		"submitting": "Enviando tu consulta…",
 		"verificationError": "No pudimos completar la verificación contra spam. Inténtalo de nuevo o escríbeme por Instagram.",
-		"deliveryError": "No se pudo enviar tu mensaje. Tus datos siguen aquí; inténtalo de nuevo o escríbeme por Instagram."
+		"deliveryError": "No se pudo enviar tu mensaje. Guardamos tus datos en el formulario. Inténtalo de nuevo o escríbeme por Instagram.",
+		"price": "Precio del retrato",
+		"customHint": "Cuéntame tu idea para preparar una cotización."
 	},
 	"contactForm": {
 		"inputs": {
 			"name": "Nombre",
 			"type": "Tipo de retrato",
 			"body": "Información adicional",
-			"otherOption": "3 Sujetos / Otro",
+			"otherOption": "3 o más / Otro encargo",
 			"email": "Correo electrónico",
 			"helpOption": "Ayúdame a elegir"
 		},
 		"errors": {
-			"name": "Ingrese su nombre",
-			"type": "Seleccione un tipo de retrato",
+			"name": "Ingresa tu nombre",
+			"type": "Elige un tipo de retrato",
 			"email": "Ingresa un correo electrónico válido"
 		},
-		"singleSubjectBox": "1 Sujeto",
-		"doubleSubjectBox": "2 Sujetos",
+		"singleSubjectBox": "1 mascota",
+		"doubleSubjectBox": "2 mascotas",
 		"submit": "Enviar mi consulta"
 	},
 	"ui": {
@@ -163,7 +152,7 @@
 		"mainNavigation": "Navegación principal",
 		"artist": "Retratos de mascotas",
 		"language": "Idioma",
-		"menu": "Abrir menú",
+		"menu": "Menú",
 		"prices": "Precios",
 		"commission": "Encargar",
 		"viewPrices": "Ver precios",
@@ -185,7 +174,7 @@
 	"home": {
 		"eyebrow": "Arte original, a partir de tus fotos",
 		"personal": "Con mucho cariño.",
-		"intro": "Retratos a mano de tu compañero, en lápices de colores o pasteles. Un recuerdo para siempre.",
+		"intro": "Dibujo perros, gatos y caballos a partir de tus fotos, con lápices de colores o pasteles.",
 		"fromPhoto": "A partir de tu foto",
 		"artCaption": "Bowie · Retrato de mascota a mano",
 		"handDrawn": "Hecho a mano",
@@ -195,8 +184,8 @@
 		"pricingTitle": "Encuentra tu retrato ideal.",
 		"pricingIntro": "Un compañero, una pareja o toda la familia. Elige el tamaño que mejor se adapte a tu idea.",
 		"customTitle": "¿Algo diferente?",
-		"customDescription": "¿Tres o más sujetos, o una idea especial? Conversemos.",
-		"pricingNote": "El precio depende del tamaño y del número de sujetos. Consulta por enmarcado y envío antes de confirmar tu pedido.",
+		"customDescription": "¿Tres o más mascotas o un tamaño especial? Conversemos.",
+		"pricingNote": "El precio depende del tamaño y de cuántas mascotas quieras retratar. Consulta por el enmarcado y el envío antes de confirmar tu pedido.",
 		"processEyebrow": "De fotografía a recuerdo",
 		"step1": "Elige tu tamaño",
 		"step2": "Cuéntame su historia",
@@ -208,11 +197,78 @@
 	"gallery": {
 		"eyebrow": "Algunas caritas conocidas",
 		"title": "Cada carita cuenta una historia.",
-		"description": "Una selección de retratos a pedido. Toca una obra para ver todos sus detalles.",
+		"description": "Amplía cada obra o sigue el enlace para conocer los detalles del retrato.",
 		"showAll": "Explorar todos los retratos",
-		"showLess": "Ver menos retratos",
 		"enlarge": "Ampliar retrato",
 		"enlargement": "Obra ampliada",
-		"previewAlt": "Retrato a mano de Bowie, un perro con un pañuelo azul estampado"
+		"previewAlt": "Retrato a mano de Bowie, un perro con un pañuelo azul estampado",
+		"head": {
+			"title": "Galería de retratos de mascotas | Flavia Canepa",
+			"description": "Explora retratos de perros, gatos y caballos dibujados a mano por Flavia Canepa en Chile. Amplía cada obra y descubre cómo elegir tus fotos."
+		},
+		"pageTitle": "Galería de retratos de mascotas",
+		"intro": "Perros, gatos y caballos dibujados a mano a partir de fotografías. Abre un retrato para verlo en detalle y recorrer la galería.",
+		"previous": "Retrato anterior",
+		"next": "Retrato siguiente",
+		"breadcrumbs": "Ruta de navegación",
+		"referenceTitle": "Cómo elegir tu foto",
+		"referenceLink": "Preguntas sobre las fotos"
+	},
+	"notFound": {
+		"head": {
+			"title": "Página no encontrada | Flavia Canepa"
+		},
+		"title": "No encontré esta página",
+		"description": "Puede que el enlace esté desactualizado. Explora la galería o escríbeme para consultar por un retrato."
+	},
+	"portraits": {
+		"bowie": {
+			"name": "Bowie",
+			"category": "Retrato de perro",
+			"caption": "Bowie con su pañuelo a cuadros",
+			"title": "Bowie con su pañuelo azul | Retrato de perro por Flavia Canepa",
+			"story": "El azul del pañuelo a cuadros de Bowie se repite en el fondo. Sobre ese azul resaltan los reflejos dorados de los rizos que le enmarcan la cara.",
+			"tip": "Si tu perro tiene un pañuelo o collar favorito, inclúyelo en la foto. Una imagen de cerca del estampado me ayuda a dibujar los detalles."
+		},
+		"briso": {
+			"name": "Briso",
+			"category": "Retrato de gato",
+			"caption": "Los ojos dorados de Briso",
+			"title": "Briso, un gato atigrado | Retrato por Flavia Canepa",
+			"story": "Briso te mira de frente. Un pequeño reflejo en cada ojo dorado y una leve inclinación de la cabeza le dan a este gato atigrado su expresión curiosa.",
+			"tip": "Prueba tomar la foto a la altura de los ojos de tu gato, cerca de una ventana. La luz suave permite distinguir el color de sus ojos y las líneas del pelaje."
+		},
+		"caballo": {
+			"name": "De cerca",
+			"category": "Retrato de caballo",
+			"caption": "Caballo en primer plano",
+			"title": "Retrato de caballo en primer plano | Flavia Canepa",
+			"story": "Unos mechones de crin caen sobre un ojo. El encuadre dirige la mirada al otro ojo y a la pequeña mancha blanca en la frente del caballo.",
+			"tip": "Elige una foto nítida donde se vea la cabeza completa. Podemos decidir cuánto acercarnos y qué marcas destacar en el retrato."
+		},
+		"sammy-benito": {
+			"name": "Sammy y Benito",
+			"category": "Retrato doble de perros",
+			"caption": "Sammy y Benito juntos",
+			"title": "Sammy y Benito | Retrato de dos perros por Flavia Canepa",
+			"story": "Dos perros blancos comparten un fondo verde oliva. La inclinación de las orejas y la forma de cada hocico ayudan a distinguir a Sammy de Benito.",
+			"tip": "Puedes enviarme una foto de cada perro por separado. Si la luz y el ángulo son parecidos, es más fácil reunirlos en un mismo dibujo."
+		},
+		"malu": {
+			"name": "Malu",
+			"category": "Retrato de perro",
+			"caption": "Malu sobre fondo azul",
+			"title": "Malu sobre fondo azul | Retrato de perro por Flavia Canepa",
+			"story": "Los ojos claros de Malu siguen algo que queda fuera del retrato. Una franja cálida del collar resalta sobre el pelo gris plateado y el fondo azul.",
+			"tip": "Una mirada de lado puede ser tan expresiva como una de frente. Elige una foto en la que reconozcas esa forma que tiene tu perro de mirarte."
+		},
+		"baco": {
+			"name": "Baco",
+			"category": "Retrato de perro",
+			"caption": "La sonrisa de Baco",
+			"title": "La sonrisa de Baco | Retrato de perro por Flavia Canepa",
+			"story": "Dos cejas color canela enmarcan los ojos de Baco. La luz en los bordes de las orejas permite distinguir su pelaje oscuro del fondo café.",
+			"tip": "Para un perro de pelo oscuro, prueba tomar la foto al aire libre y a la sombra. Revisa que se vean bien los ojos y el contorno de las orejas."
+		}
 	}
 }

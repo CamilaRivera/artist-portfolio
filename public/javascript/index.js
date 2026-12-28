@@ -49,38 +49,105 @@
     });
   }
 
-  const navigation = document.querySelector('.navbar');
-  const menuButton = document.querySelector('.navbar__toggle');
-  const setMenu = (open) => {
-    navigation.classList.toggle('navbar--open', open);
-    menuButton.setAttribute('aria-expanded', String(open));
+  const menu = document.querySelector('#navigation-links');
+  if (menu && 'showPopover' in menu) {
+    const toggle = document.querySelector('.navbar__toggle');
+    const syncMenu = () => {
+      if (!toggle.offsetWidth) menu.removeAttribute('popover');
+      else if (!menu.hasAttribute('popover'))
+        menu.setAttribute('popover', 'auto');
+    };
+    syncMenu();
+    // The CSS breakpoint accounts for both viewport width and text size.
+    new ResizeObserver(syncMenu).observe(toggle);
+    document.addEventListener('focusin', (event) => {
+      if (menu.matches(':popover-open') && !event.target.closest('.navbar')) {
+        menu.hidePopover();
+      }
+    });
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a') && menu.matches(':popover-open')) {
+        menu.hidePopover();
+      }
+    });
+  }
+
+  const actions = document.querySelector('.mobile-actions');
+  const heroActions = document.querySelector('.hero .button-row');
+  if (actions && heroActions && 'IntersectionObserver' in window) {
+    const header = document.querySelector('.site-header');
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        actions.hidden =
+          entry.isIntersecting ||
+          entry.boundingClientRect.bottom > (entry.rootBounds?.top ?? 0);
+      },
+      { rootMargin: '-' + header.offsetHeight + 'px 0px 0px' },
+    );
+    observer.observe(heroActions);
+  }
+
+  // Resizing can move a focused price out of view without a new focus event.
+  const prices = document.querySelector('.commission-section-container');
+  if (prices && 'ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      prices.querySelector('.price-select:focus')?.scrollIntoView({
+        block: 'nearest',
+      });
+    }).observe(prices);
+  }
+
+  // Open an answer when arriving from a pricing or portrait link.
+  const showAnswer = () => {
+    const answer = document.getElementById(location.hash.slice(1));
+    if (answer?.matches('details.faq-item')) answer.open = true;
   };
-  menuButton?.addEventListener('click', () => {
-    setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
-  });
-  document.addEventListener('keydown', (event) => {
-    if (
-      event.key === 'Escape' &&
-      menuButton?.getAttribute('aria-expanded') === 'true'
-    ) {
-      setMenu(false);
-      menuButton.focus();
-    }
-  });
-  document.addEventListener('click', (event) => {
-    if (navigation && !navigation.contains(event.target)) setMenu(false);
-  });
-  navigation?.querySelectorAll('.navbar__links a').forEach((link) => {
-    link.addEventListener('click', () => setMenu(false));
-  });
-  window
-    .matchMedia('(min-width: 960px)')
-    .addEventListener('change', () => setMenu(false));
+  showAnswer();
+  window.addEventListener('hashchange', showAnswer);
 
   const dialog = document.querySelector('.artwork-dialog');
-  let artworkTrigger;
   if (dialog && typeof dialog.showModal === 'function') {
-    document.querySelectorAll('[data-artwork]').forEach((link) => {
+    const links = [...document.querySelectorAll('[data-artwork]')];
+    // The homepage hero also appears as the first gallery item.
+    const works = [...new Map(links.map((link) => [link.href, link])).values()];
+    const image = dialog.querySelector('img');
+    const source = dialog.querySelector('source');
+    const caption = dialog.querySelector('.artwork-dialog__caption');
+    const counter = dialog.querySelector('.artwork-dialog__position');
+    let current = 0;
+    const showArtwork = (index) => {
+      current = (index + works.length) % works.length;
+      const artwork = works[current];
+      const selected = artwork.querySelector('img');
+      image.alt = selected.alt;
+      image.width = Number(selected.getAttribute('width'));
+      image.height = Number(selected.getAttribute('height'));
+      // Reuse the picture's candidates. The larger sizes hint selects the detail view.
+      image.sizes = selected.dataset.overlaySizes;
+      source.sizes = image.sizes;
+      source.srcset = artwork.querySelector('source').srcset;
+      image.srcset = selected.srcset;
+      image.src = selected.src;
+      caption.textContent = selected.alt;
+      counter.textContent = current + 1 + ' / ' + works.length;
+    };
+    if (works.length > 1) {
+      dialog.querySelector('.artwork-dialog__controls').hidden = false;
+      dialog
+        .querySelector('[data-previous]')
+        .addEventListener('click', () => showArtwork(current - 1));
+      dialog
+        .querySelector('[data-next]')
+        .addEventListener('click', () => showArtwork(current + 1));
+      dialog.addEventListener('keydown', (event) => {
+        if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey)
+          return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        showArtwork(current + (event.key === 'ArrowRight' ? 1 : -1));
+      });
+    }
+    links.forEach((link) => {
       link.addEventListener('click', (event) => {
         // Retain ordinary image links for new-tab and modified clicks.
         if (
@@ -92,20 +159,7 @@
         )
           return;
         event.preventDefault();
-        const selected = link.querySelector('img');
-        const image = dialog.querySelector('img');
-        const source = dialog.querySelector('source');
-        image.alt = selected.alt;
-        image.width = Number(selected.dataset.imageWidth);
-        image.height = Number(selected.dataset.imageHeight);
-        image.sizes = selected.dataset.overlaySizes;
-        source.sizes = image.sizes;
-        source.srcset = selected.dataset.displayWebpSrcset;
-        image.srcset = selected.dataset.displayJpegSrcset;
-        image.src = selected.dataset.displaySrc;
-        dialog.querySelector('.artwork-dialog__caption').textContent =
-          selected.alt;
-        artworkTrigger = link;
+        showArtwork(works.findIndex((item) => item.href === link.href));
         dialog.showModal();
         document.documentElement.classList.add('artwork-open');
       });
@@ -126,18 +180,55 @@
     });
     dialog.addEventListener('close', () => {
       document.documentElement.classList.remove('artwork-open');
-      artworkTrigger?.focus({ preventScroll: true });
     });
   }
 
   const form = document.querySelector('.contact-form');
   if (!form) return;
+  const type = form.querySelector('#type');
+  const summary = form.querySelector('#type-summary');
+  const syncOption = () => {
+    const option = type.selectedOptions[0];
+    summary.textContent = option.dataset.summary;
+    document.querySelectorAll('.language-switch a').forEach((link) => {
+      const url = new URL(link.href);
+      url.search = '';
+      if (option.dataset.optionId) {
+        url.searchParams.set('option', option.dataset.optionId);
+      }
+      link.href = url.href;
+    });
+  };
+  type.addEventListener('change', syncOption);
+  syncOption();
+
+  const invalid = form.querySelector('[aria-invalid="true"]');
+  invalid?.focus();
+  form.querySelectorAll('[aria-invalid="true"]').forEach((field) => {
+    field.addEventListener('input', () => {
+      if (!field.validity.valid || !field.value.trim()) return;
+      field.removeAttribute('aria-invalid');
+      document.getElementById(field.id + '-error').hidden = true;
+    });
+  });
   const sitekey = form.dataset.sitekey;
   const submitButton = form.querySelector('[type="submit"]');
-  const initialLabel = submitButton.textContent;
+  const initialLabel = [...submitButton.childNodes];
   const errorMessage = form.querySelector('[data-form-error]');
   let captchaPromise;
   let submitting = false;
+
+  const resetSubmission = () => {
+    submitting = false;
+    submitButton.disabled = false;
+    submitButton.replaceChildren(...initialLabel);
+    form.removeAttribute('aria-busy');
+    form.querySelector('[name="token"]').value = '';
+  };
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) resetSubmission();
+    syncOption();
+  });
 
   const withTimeout = (promise, duration) =>
     new Promise((resolve, reject) => {
@@ -223,10 +314,7 @@
       form.querySelector('[name="token"]').value = token;
       HTMLFormElement.prototype.submit.call(form);
     } catch {
-      submitting = false;
-      submitButton.disabled = false;
-      submitButton.textContent = initialLabel;
-      form.removeAttribute('aria-busy');
+      resetSubmission();
       errorMessage.textContent = form.dataset.verificationError;
       errorMessage.hidden = false;
     }

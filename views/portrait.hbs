@@ -1,0 +1,47 @@
+<main id="main-content" class="page container portrait">
+  <nav aria-label="{{i18n 'gallery.breadcrumbs'}}">
+    <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="/"><span itemprop="name">{{i18n 'navbar.home'}}</span></a>
+        <meta itemprop="position" content="1">
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="/gallery"><span itemprop="name">{{i18n 'navbar.gallery'}}</span></a>
+        <meta itemprop="position" content="2">
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span itemprop="name" aria-current="page">{{i18n 'portraits' artwork.slug 'name'}}</span>
+        <meta itemprop="position" content="3">
+      </li>
+    </ol>
+  </nav>
+  <article class="portrait-layout" itemscope itemtype="https://schema.org/VisualArtwork">
+    <link itemprop="url" href="{{lang.canonicalUrl}}">
+    <link itemprop="image" href="{{previewImageUrl lang.canonicalUrl artwork}}">
+    <figure class="portrait-art">
+      {{> artwork image=artwork lang=lang role='hero' eager=true priority='high'}}
+      <figcaption>
+        <span itemprop="name">{{i18n 'portraits' artwork.slug 'caption'}}</span> ·
+        <span itemprop="creator" itemscope itemtype="https://schema.org/Person">
+          <a itemprop="url" href="/about"><span itemprop="name">Flavia Canepa</span></a>
+        </span>
+      </figcaption>
+    </figure>
+    <div class="portrait-copy">
+      <p class="eyebrow" itemprop="genre">{{i18n 'portraits' artwork.slug 'category'}}</p>
+      <h1>{{i18n 'portraits' artwork.slug 'name'}}</h1>
+      <p itemprop="description">{{i18n 'portraits' artwork.slug 'story'}}</p>
+      <h2>{{i18n 'gallery.referenceTitle'}}</h2>
+      <p>{{i18n 'portraits' artwork.slug 'tip'}}</p>
+      <a class="text-link" href="/faq#photos">{{i18n 'gallery.referenceLink'}} <span aria-hidden="true">↗</span></a>
+      <div class="portrait-order">
+        <p>{{i18n 'commissions' priceGroup.prefix 'shortTitle'}} · {{i18n 'ui.from'}} <strong>{{priceGroup.sizes.[0].amount}}</strong></p>
+        <div class="button-row">
+          <a class="button" href="/commission-portrait#{{priceGroup.prefix}}">{{i18n 'index.pricesLink'}}</a>
+          <a class="button button--secondary" href="/contact">{{i18n 'navbar.contact'}}</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+{{> artworkDialog}}

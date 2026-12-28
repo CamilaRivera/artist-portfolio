@@ -1,3 +1,5 @@
+import { featuredDrawings } from './db.images';
+
 export type Language = 'es' | 'en';
 
 export const pagePaths = [
@@ -6,6 +8,8 @@ export const pagePaths = [
   '/faq',
   '/commission-portrait',
   '/contact',
+  '/gallery',
+  ...featuredDrawings.map((image) => image.path),
 ];
 
 export function getSiteConfig(env: NodeJS.ProcessEnv = process.env) {

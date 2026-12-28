@@ -7,10 +7,19 @@ import { AppModule } from '../src/app.module';
 import { AppService } from '../src/app.service';
 import { configureApplication } from '../src/app.views';
 import { RecaptchaGuard } from '../src/guard.recaptcha';
-import { getLanguage, translate } from '../src/app.internationalization';
+import {
+  getLanguage,
+  translate,
+  withLanguage,
+} from '../src/app.internationalization';
 import { pagePaths } from '../src/site.config';
 import type { Language } from '../src/site.config';
-import { imageFilenames } from '../src/db.images';
+import {
+  featuredDrawings,
+  galleryDrawings,
+  imageFilenames,
+} from '../src/db.images';
+import { previewImagePath } from '../src/image.assets';
 
 @Controller()
 class LocaleProbeController {
@@ -36,6 +45,7 @@ describe('language URLs and canonical pages (e2e)', () => {
       'Retratos de mascotas: preguntas frecuentes | Flavia Canepa',
       'Retratos de mascotas: tamaños y precios | Flavia Canepa',
       'Contacto: encarga tu retrato de mascota | Flavia Canepa',
+      'Galería de retratos de mascotas | Flavia Canepa',
     ],
     en: [
       'Custom Pet Portraits | Flavia Canepa',
@@ -43,6 +53,7 @@ describe('language URLs and canonical pages (e2e)', () => {
       'Pet Portrait Commissions: FAQ | Flavia Canepa',
       'Pet Portrait Sizes and Prices | Flavia Canepa',
       'Contact: Commission a Pet Portrait | Flavia Canepa',
+      'Pet Portrait Gallery | Flavia Canepa',
     ],
   };
   const cases: [Language, string][] = [];
@@ -113,7 +124,7 @@ describe('language URLs and canonical pages (e2e)', () => {
   );
 
   it.each(['es', 'en'] as Language[])(
-    '%s sitemap contains only its five canonical page URLs',
+    '%s sitemap lists each canonical page and all gallery images on its own domain',
     async (language) => {
       const response = await request(app.getHttpServer())
         .get('/sitemap.xml?utm_source=test')
@@ -124,16 +135,31 @@ describe('language URLs and canonical pages (e2e)', () => {
       const xml = response.text;
       expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n/);
       expect(xml).toContain(
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
       );
       const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
         (match) => match[1],
       );
       expect(urls).toEqual(
-        ['/', '/about', '/faq', '/commission-portrait', '/contact'].map(
-          (path) => `https://${hosts[language]}${path}`,
+        [
+          '/',
+          '/about',
+          '/faq',
+          '/commission-portrait',
+          '/contact',
+          '/gallery',
+          ...featuredDrawings.map(({ path }) => path),
+        ].map((path) => `https://${hosts[language]}${path}`),
+      );
+      const images = [...xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(
+        (match) => match[1],
+      );
+      expect(images).toEqual(
+        galleryDrawings.map(
+          (image) => `https://${hosts[language]}${previewImagePath(image)}`,
         ),
       );
+      expect(new Set(images).size).toBe(imageFilenames.length);
       expect(xml).toMatch(/<\/urlset>\n$/);
       expect(xml).not.toContain('localhost');
       expect(xml).not.toContain('utm_source');
@@ -167,9 +193,22 @@ describe('language URLs and canonical pages (e2e)', () => {
         .expect(200);
       const html = response.text;
       expect(html).toContain(`<html lang="${language}">`);
-      expect(html).toContain(
-        `<title>${titles[language][pagePaths.indexOf(path)]}</title>`,
-      );
+      const portrait = featuredDrawings.find((image) => image.path === path);
+      if (portrait) {
+        const localized = (key: string) =>
+          withLanguage(language, () =>
+            translate('portraits', portrait.slug, key),
+          );
+        expect(html).toContain(`<title>${localized('title')}</title>`);
+        expect(html).toContain(
+          `<meta name="description" content="${localized('story')}"`,
+        );
+        expect(html).toContain(`<h1>${localized('name')}</h1>`);
+      } else {
+        expect(html).toContain(
+          `<title>${titles[language][pagePaths.indexOf(path)]}</title>`,
+        );
+      }
       expect(html).toContain(
         `<link rel="canonical" href="https://${hosts[language]}${path}" />`,
       );
@@ -183,11 +222,41 @@ describe('language URLs and canonical pages (e2e)', () => {
       expect(html).toContain(
         `property="og:url" content="https://${hosts[language]}${path}"`,
       );
-      expect(html).toMatch(
-        new RegExp(
-          `property="og:image" content="https://${hosts[language]}/images/optimized/Bowie-display-`,
-        ),
+      const preview = portrait || featuredDrawings[path === '/about' ? 1 : 0];
+      expect(html).toContain(
+        `property="og:image" content="https://${hosts[language]}${previewImagePath(preview)}"`,
       );
+      if (path === '/' || path === '/about' || portrait) {
+        expect(html).toContain(
+          `itemprop="url" href="https://${hosts[language]}${path}"`,
+        );
+      }
+      if (path === '/') {
+        expect(html).toContain('itemtype="https://schema.org/WebSite"');
+        expect(html).toContain('itemprop="name" content="Flavia Canepa"');
+      }
+      if (path === '/about') {
+        expect(html).toContain('itemtype="https://schema.org/ProfilePage"');
+        expect(html).toContain(
+          'itemprop="mainEntity" itemscope itemtype="https://schema.org/Person"',
+        );
+        expect(html).toContain(`href="${preview.path}"`);
+      }
+      if (portrait) {
+        expect(html).toContain(
+          `property="og:image:alt" content="${portrait.alt[language]}"`,
+        );
+        expect(html).toContain('itemtype="https://schema.org/BreadcrumbList"');
+        expect(html).toContain('itemtype="https://schema.org/VisualArtwork"');
+        expect(html).toContain(
+          `itemprop="image" href="https://${hosts[language]}${previewImagePath(portrait)}"`,
+        );
+        expect(html).toContain('itemprop="url" href="/about"');
+        expect(html).toContain(
+          `href="/commission-portrait#${portrait.subjects === 2 ? 'doubleSubjectBox' : 'singleSubjectBox'}"`,
+        );
+        expect(html).toContain('href="/faq#photos"');
+      }
       for (const alternate of ['es', 'en'] as Language[]) {
         const url = `https://${hosts[alternate]}${path}`;
         expect(html).toContain(
@@ -199,7 +268,9 @@ describe('language URLs and canonical pages (e2e)', () => {
           ),
         );
       }
-      expect(html).toContain(language === 'es' ? 'Pedidos' : 'Commissions');
+      expect(html).toContain(language === 'es' ? 'Precios' : 'Prices');
+      expect(html).toContain(language === 'es' ? 'Galería' : 'Gallery');
+      expect(html).not.toMatch(/portraits\.[a-z-]+\.\w+/);
       expect(html).not.toContain('localhost');
       expect(html).not.toContain('utm_source');
     },
@@ -279,12 +350,43 @@ describe('language URLs and canonical pages (e2e)', () => {
       .expect(400);
   });
 
-  it('leaves unknown paths as 404', async () => {
+  it.each(['es', 'en'] as Language[])(
+    'returns a localized 404 with recovery links in %s',
+    async (language) => {
+      for (const path of ['/missing/', '/gallery/missing']) {
+        const { text } = await request(app.getHttpServer())
+          .get(path)
+          .set('Host', hosts[language])
+          .set('X-Forwarded-Proto', 'https')
+          .set('Accept', 'text/html')
+          .expect(404)
+          .expect('Vary', /Accept/)
+          .expect('Content-Type', /text\/html/);
+        expect(text).toContain(`<html lang="${language}">`);
+        expect(text).toContain(
+          language === 'es' ? 'No encontré esta página' : 'Page not found',
+        );
+        expect(text).toContain('name="robots" content="noindex"');
+        expect(text).not.toContain('rel="canonical"');
+        expect(text).not.toContain('rel="alternate"');
+        for (const host of Object.values(hosts))
+          expect(text).toContain(`href="https://${host}/" lang=`);
+        const main = text.match(/<main[^>]*>[\s\S]+?<\/main>/)![0];
+        for (const href of ['/gallery', '/commission-portrait', '/contact'])
+          expect(main).toContain(`href="${href}"`);
+      }
+    },
+  );
+
+  it('preserves JSON for non-page requests', async () => {
     await request(app.getHttpServer())
       .get('/missing/')
       .set('Host', hosts.es)
+      .set('Accept', 'application/json')
       .set('X-Forwarded-Proto', 'https')
-      .expect(404);
+      .expect(404)
+      .expect('Vary', /Accept/)
+      .expect('Content-Type', /application\/json/);
   });
 
   it('does not redirect contact POST requests or send mail during this test', async () => {
@@ -315,9 +417,10 @@ describe('language URLs and canonical pages (e2e)', () => {
         .send(data)
         .expect(201);
       expect(response.text).toContain(
-        language === 'es'
-          ? 'Mensaje de contacto enviado!'
-          : 'Contact message sent!',
+        language === 'es' ? '¡Recibí tu consulta!' : 'Your enquiry was sent!',
+      );
+      expect(response.text).toContain(
+        'class="button button--secondary" href="/gallery"',
       );
       expect(sendContactEmail).toHaveBeenCalledWith(data);
     },
@@ -356,7 +459,7 @@ describe('language URLs and canonical pages (e2e)', () => {
         .set('X-Forwarded-Proto', 'https')
         .expect(200);
       const pictures = html.match(/<picture\b[^>]*>[\s\S]*?<\/picture>/g)!;
-      expect(pictures).toHaveLength(imageFilenames.length + 2);
+      expect(pictures).toHaveLength(featuredDrawings.length + 2);
       for (const picture of pictures.slice(0, -1)) {
         expect(picture).toMatch(
           /<source type="image\/webp" srcset="[^"]+\.webp \d+w/,
@@ -364,7 +467,7 @@ describe('language URLs and canonical pages (e2e)', () => {
         expect(picture).toMatch(/src="\/images\/optimized\/[^"]+\.jpg"/);
         expect(picture).toMatch(/width="\d+"/);
         expect(picture).toMatch(/height="\d+"/);
-        expect(picture).toContain(language === 'es' ? 'Dibujo' : 'drawing');
+        expect(picture).toMatch(/alt="[^"]+"/);
       }
       expect(pictures[0]).toContain('loading="eager"');
       expect(pictures[0]).toContain('fetchpriority="high"');
@@ -373,7 +476,10 @@ describe('language URLs and canonical pages (e2e)', () => {
         expect(artwork).toMatch(/src="[^"]+-display-/);
       }
       expect(pictures.at(-1)).not.toMatch(/\b(?:src|srcset)=/);
-      expect(html).toContain('<details class="gallery-more">');
+      expect(html).toContain(
+        'class="button button--secondary" href="/gallery"',
+      );
+      expect(html).toContain('href="/contact?option=custom"');
       expect(html).toContain('<dialog class="artwork-dialog"');
     },
   );
@@ -398,6 +504,70 @@ describe('language URLs and canonical pages (e2e)', () => {
         .get(url)
         .set('If-None-Match', response.headers.etag)
         .expect(304);
+    },
+  );
+
+  it.each(['es', 'en'] as Language[])(
+    '%s gallery exposes all the portraits and featured pages without client rendering',
+    async (language) => {
+      const { text } = await request(app.getHttpServer())
+        .get('/gallery')
+        .set('Host', hosts[language])
+        .set('X-Forwarded-Proto', 'https')
+        .expect(200);
+      const grid = text.match(/<div class="gallery-grid">[\s\S]*?<\/div>/)![0];
+      expect(grid.match(/<figure\b/g)).toHaveLength(galleryDrawings.length);
+      expect(grid.match(/fetchpriority="high"/g)).toHaveLength(1);
+      expect(grid.match(/data-overlay-sizes=/g)).toHaveLength(
+        galleryDrawings.length,
+      );
+      expect(grid).not.toContain('data-display-');
+      for (const image of galleryDrawings) {
+        expect(grid).toContain(`alt="${image.alt[language]}"`);
+        expect(grid).toContain(
+          `href="${image.assets.display.jpg.at(-1)!.url}"`,
+        );
+      }
+      for (const { path } of featuredDrawings)
+        expect(grid).toContain(`href="${path}"`);
+      expect(text).toContain('aria-keyshortcuts="ArrowLeft"');
+      expect(text).toContain('aria-keyshortcuts="ArrowRight"');
+    },
+  );
+
+  it.each(['es', 'en'] as Language[])(
+    '%s shows the order terms and links each FAQ answer to a next step',
+    async (language) => {
+      const page = (path: string) =>
+        request(app.getHttpServer())
+          .get(path)
+          .set('Host', hosts[language])
+          .set('X-Forwarded-Proto', 'https')
+          .expect(200);
+      const { text: pricing } = await page('/commission-portrait');
+      const shortcuts = pricing.match(
+        /<nav class="price-links"[^>]*>[\s\S]+?<\/nav>/,
+      )![0];
+      expect(shortcuts).toContain('href="#singleSubjectBox"');
+      expect(shortcuts).toContain('href="#doubleSubjectBox"');
+      expect(shortcuts).toContain(
+        language === 'es' ? '$70.000 CLP' : '$110 USD',
+      );
+      expect(shortcuts).toContain(
+        language === 'es' ? '$150.000 CLP' : '$180 USD',
+      );
+      expect(pricing).toContain('50%');
+      expect(pricing).toContain(
+        language === 'es' ? '10 días a 3 semanas' : '10 days to 3 weeks',
+      );
+      expect(pricing).toContain('href="/faq"');
+      expect(pricing).toContain('href="/contact?option=custom"');
+      const { text: faq } = await page('/faq');
+      const answers = faq.match(/<details [^>]+>[\s\S]*?<\/details>/g)!;
+      expect(answers).toHaveLength(5);
+      expect(faq).toContain('id="photos"');
+      for (const answer of answers)
+        expect(answer).toMatch(/href="\/(?:contact|commission-portrait)"/);
     },
   );
 
@@ -460,6 +630,59 @@ describe('language URLs and canonical pages (e2e)', () => {
           `<option value="${language === 'es' ? 'Ayúdame a elegir' : 'Help me choose'}"\\s+selected`,
         ),
       );
+      expect(general).not.toContain('?option=');
+    },
+  );
+
+  it.each(['es', 'en'] as Language[])(
+    '%s shares only known selections and sends the complete price in the enquiry',
+    async (language) => {
+      const other = language === 'es' ? 'en' : 'es';
+      const price = language === 'es' ? '$330.000 CLP' : '$400 USD';
+      for (const id of [
+        '1-18x24',
+        '1-20x34',
+        '1-30x40',
+        '1-50x70',
+        '2-20x34',
+        '2-30x40',
+        '2-50x70',
+        'custom',
+      ]) {
+        const { text } = await request(app.getHttpServer())
+          .get(`/contact?option=${id}&name=private`)
+          .set('Host', hosts[language])
+          .set('X-Forwarded-Proto', 'https')
+          .expect(200);
+        expect(text).toContain(
+          `href="https://${hosts[other]}/contact?option=${id}" lang="${other}"`,
+        );
+        expect(text).not.toContain('private');
+        expect(text.split('</head>')[0]).not.toContain('?option=');
+        const selected = text.match(
+          /<option value="([^"]+)" selected data-option-id="([^"]+)"[^>]*>([^<]+)<\/option>/,
+        )!;
+        expect(selected[2]).toBe(id);
+        expect(selected[3]).not.toContain('$');
+        if (id !== '2-50x70') continue;
+        expect(selected[1]).toContain(price);
+        expect(text.match(/<output [^>]+>([^<]+)<\/output>/)![1]).toContain(
+          price,
+        );
+        const data = {
+          name: 'Customer',
+          email: 'customer@example.com',
+          type: selected[1],
+          body: '',
+        };
+        await request(app.getHttpServer())
+          .post('/contact')
+          .set('Host', hosts[language])
+          .type('form')
+          .send(data)
+          .expect(201);
+        expect(sendContactEmail).toHaveBeenCalledWith(data);
+      }
     },
   );
 
@@ -542,9 +765,9 @@ describe('language URLs and canonical pages (e2e)', () => {
       ),
     );
     expect(responses.map((response) => response.body)).toEqual([
-      { language: 'es', title: 'Sobre Mi' },
+      { language: 'es', title: 'Sobre mí' },
       { language: 'en', title: 'About me' },
-      { language: 'es', title: 'Sobre Mi' },
+      { language: 'es', title: 'Sobre mí' },
       { language: 'en', title: 'About me' },
     ]);
   });

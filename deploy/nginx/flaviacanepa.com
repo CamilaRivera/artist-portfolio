@@ -1,5 +1,7 @@
 server {
-    server_name flaviacanepa.com;
+    # The shared certificate must also cover www. Nest normalizes HTTPS page
+    # requests using the forwarded Host so query strings and form POSTs survive.
+    server_name flaviacanepa.com www.flaviacanepa.com;
 
     location / {
         proxy_pass http://127.0.0.1:3000;
@@ -15,11 +17,15 @@ server {
 }
 
 server {
+    if ($host = www.flaviacanepa.com) {
+        return 301 https://flaviacanepa.com$request_uri;
+    }
+
     if ($host = flaviacanepa.com) {
         return 301 https://$host$request_uri;
     } # managed by Certbot
 
-    server_name flaviacanepa.com;
+    server_name flaviacanepa.com www.flaviacanepa.com;
     listen       80;
     listen       [::]:80;
     return 404; # managed by Certbot

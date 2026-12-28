@@ -2,6 +2,8 @@ import { featuredDrawings } from '../db.images';
 import { getLanguage, translate } from '../app.internationalization';
 
 export const getCommisionsPriceOptions = () => {
+  const language = getLanguage();
+  const number = new Intl.NumberFormat(language === 'es' ? 'es-CL' : 'en-US');
   return [
     {
       subjects: 1,
@@ -47,10 +49,17 @@ export const getCommisionsPriceOptions = () => {
     },
   ].map((group) => ({
     ...group,
-    sizes: group.sizes.map((option) => ({
-      ...option,
-      id: `${group.subjects}-${option.size.width}x${option.size.height}`,
-      label: `${translate('contactForm', group.prefix)} · ${option.size.width} × ${option.size.height} cm · $${new Intl.NumberFormat(getLanguage() === 'es' ? 'es-CL' : 'en-US').format(option.price[getLanguage()])} ${getLanguage() === 'es' ? 'CLP' : 'USD'}`,
-    })),
+    sizes: group.sizes.map((option) => {
+      const { width, height } = option.size;
+      const shortLabel = `${translate('contactForm', group.prefix)} · ${width} × ${height} cm`;
+      const amount = `$${number.format(option.price[language])} ${translate('ui.currency')}`;
+      return {
+        ...option,
+        id: `${group.subjects}-${width}x${height}`,
+        shortLabel,
+        amount,
+        label: `${shortLabel} · ${amount}`,
+      };
+    }),
   }));
 };
